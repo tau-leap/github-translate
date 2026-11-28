@@ -555,6 +555,7 @@ var GHT_LOCALE_DICTIONARY = {
   "True/false": "真/偽",
   "Type": "タイプ",
   "Type:": "タイプ：",
+  "Types": "タイプ",
   "Unanswered": "未回答",
   "Unassigned": "未割り当て",
   "Unavailable": "利用不可",
