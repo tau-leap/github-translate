@@ -1,4 +1,4 @@
-/* global ghtAnnotate, ghtClearAnnotations, ghtInitTooltips, ghtHideTip, ghtApplyLocale, ghtApplyAnnotStyle, ghtIsLocaleEnabled, GHT_LOCALE, GHT_STORAGE_KEY, GHT_DEFAULT_LOCALE, GHT_ANNOT_COLOR, GHT_ANNOT_COLOR_KEY, GHT_ANNOT_COLOR_DEFAULT, GHT_ANNOT_OPACITY, GHT_ANNOT_OPACITY_KEY, GHT_ANNOT_OPACITY_DEFAULT, GHT_MSG_REPORT_CONTEXT */
+/* global ghtAnnotate, ghtClearAnnotations, ghtInitTooltips, ghtHideTip, ghtApplyLocale, ghtApplyAnnotStyle, ghtMigrateAnnotColors, ghtMigrateAnnotOpacities, ghtIsLocaleEnabled, GHT_LOCALE, GHT_STORAGE_KEY, GHT_DEFAULT_LOCALE, GHT_ANNOT_COLOR_LIGHT, GHT_ANNOT_COLOR_DARK, GHT_ANNOT_COLOR_KEY, GHT_ANNOT_COLOR_LIGHT_KEY, GHT_ANNOT_COLOR_DARK_KEY, GHT_ANNOT_OPACITY_LIGHT, GHT_ANNOT_OPACITY_DARK, GHT_ANNOT_OPACITY_KEY, GHT_ANNOT_OPACITY_LIGHT_KEY, GHT_ANNOT_OPACITY_DARK_KEY, GHT_MSG_REPORT_CONTEXT */
 
 (function initGitHubTranslator() {
   const pending = new Set();
@@ -66,36 +66,99 @@
     }
   }
 
+  function reapplyAnnotStyle() {
+    ghtApplyAnnotStyle(
+      GHT_ANNOT_COLOR_LIGHT,
+      GHT_ANNOT_COLOR_DARK,
+      GHT_ANNOT_OPACITY_LIGHT,
+      GHT_ANNOT_OPACITY_DARK
+    );
+  }
+
+  function watchColorMode() {
+    const root = document.documentElement;
+    if (!root) return;
+
+    const observer = new MutationObserver(() => {
+      reapplyAnnotStyle();
+    });
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-color-mode", "data-light-theme", "data-dark-theme"],
+    });
+
+    if (typeof window.matchMedia === "function") {
+      try {
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const onChange = () => {
+          reapplyAnnotStyle();
+        };
+        if (typeof media.addEventListener === "function") {
+          media.addEventListener("change", onChange);
+        } else if (typeof media.addListener === "function") {
+          media.addListener(onChange);
+        }
+      } catch (_err) {
+        /* ignore */
+      }
+    }
+  }
+
   function start() {
     if (started) return;
     started = true;
 
+    // 色・濃さキーはデフォルトを渡さない（未設定とデフォルト値を区別し、旧キー移行するため）
     chrome.storage.sync.get(
-      {
-        [GHT_STORAGE_KEY]: GHT_DEFAULT_LOCALE,
-        [GHT_ANNOT_COLOR_KEY]: GHT_ANNOT_COLOR_DEFAULT,
-        [GHT_ANNOT_OPACITY_KEY]: GHT_ANNOT_OPACITY_DEFAULT,
-      },
+      [
+        GHT_STORAGE_KEY,
+        GHT_ANNOT_COLOR_KEY,
+        GHT_ANNOT_COLOR_LIGHT_KEY,
+        GHT_ANNOT_COLOR_DARK_KEY,
+        GHT_ANNOT_OPACITY_KEY,
+        GHT_ANNOT_OPACITY_LIGHT_KEY,
+        GHT_ANNOT_OPACITY_DARK_KEY,
+      ],
       (result) => {
-        ghtApplyAnnotStyle(result[GHT_ANNOT_COLOR_KEY], result[GHT_ANNOT_OPACITY_KEY]);
-        applyLocale(result[GHT_STORAGE_KEY]);
+        const colors = ghtMigrateAnnotColors(result);
+        const opacities = ghtMigrateAnnotOpacities(result);
+        const locale =
+          result[GHT_STORAGE_KEY] == null ? GHT_DEFAULT_LOCALE : result[GHT_STORAGE_KEY];
+        ghtApplyAnnotStyle(colors.light, colors.dark, opacities.light, opacities.dark);
+        applyLocale(locale);
         ghtInitTooltips();
         observe();
+        watchColorMode();
       }
     );
 
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== "sync") return;
-      if (changes[GHT_ANNOT_COLOR_KEY] || changes[GHT_ANNOT_OPACITY_KEY]) {
-        const color = changes[GHT_ANNOT_COLOR_KEY]
-          ? changes[GHT_ANNOT_COLOR_KEY].newValue
-          : GHT_ANNOT_COLOR;
-        const opacity = changes[GHT_ANNOT_OPACITY_KEY]
-          ? changes[GHT_ANNOT_OPACITY_KEY].newValue
-          : GHT_ANNOT_OPACITY;
-        ghtApplyAnnotStyle(color, opacity);
+      const styleChanged =
+        Object.prototype.hasOwnProperty.call(changes, GHT_ANNOT_COLOR_LIGHT_KEY) ||
+        Object.prototype.hasOwnProperty.call(changes, GHT_ANNOT_COLOR_DARK_KEY) ||
+        Object.prototype.hasOwnProperty.call(changes, GHT_ANNOT_COLOR_KEY) ||
+        Object.prototype.hasOwnProperty.call(changes, GHT_ANNOT_OPACITY_LIGHT_KEY) ||
+        Object.prototype.hasOwnProperty.call(changes, GHT_ANNOT_OPACITY_DARK_KEY) ||
+        Object.prototype.hasOwnProperty.call(changes, GHT_ANNOT_OPACITY_KEY);
+      if (styleChanged) {
+        chrome.storage.sync.get(
+          [
+            GHT_ANNOT_COLOR_KEY,
+            GHT_ANNOT_COLOR_LIGHT_KEY,
+            GHT_ANNOT_COLOR_DARK_KEY,
+            GHT_ANNOT_OPACITY_KEY,
+            GHT_ANNOT_OPACITY_LIGHT_KEY,
+            GHT_ANNOT_OPACITY_DARK_KEY,
+          ],
+          (result) => {
+            const colors = ghtMigrateAnnotColors(result);
+            const opacities = ghtMigrateAnnotOpacities(result);
+            ghtApplyAnnotStyle(colors.light, colors.dark, opacities.light, opacities.dark);
+          }
+        );
       }
-      if (changes[GHT_STORAGE_KEY]) {
+      if (Object.prototype.hasOwnProperty.call(changes, GHT_STORAGE_KEY)) {
         applyLocale(changes[GHT_STORAGE_KEY].newValue);
       }
     });

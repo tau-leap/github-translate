@@ -11,27 +11,82 @@
       <select id="locale"></select>
     </label>
     <div class="field color-field">
-      <span class="label" id="annot-color-label">注釈の色</span>
-      <div
-        class="color-palette"
-        id="annot-color"
-        role="listbox"
-        aria-labelledby="annot-color-label"
-      ></div>
-      <label class="opacity-field" for="annot-opacity">
-        <span class="opacity-ends">
-          <span>薄く</span>
-          <span>濃く</span>
-        </span>
-        <input
-          type="range"
-          id="annot-opacity"
-          min="20"
-          max="100"
-          step="5"
-          value="65"
-        />
-      </label>
+      <div class="color-mode-block">
+        <span class="sublabel" id="annot-color-light-label">ライトモード</span>
+        <div
+          class="color-palette"
+          id="annot-color-light"
+          role="listbox"
+          aria-labelledby="annot-color-light-label"
+        ></div>
+        <label class="opacity-field" for="annot-opacity-light">
+          <span class="opacity-icon" title="薄く" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" focusable="false">
+              <circle cx="8" cy="8" r="5.5" fill="currentColor" opacity="0.28" />
+              <circle
+                cx="8"
+                cy="8"
+                r="5.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.25"
+                opacity="0.55"
+              />
+            </svg>
+          </span>
+          <input
+            type="range"
+            id="annot-opacity-light"
+            min="20"
+            max="100"
+            step="5"
+            value="65"
+          />
+          <span class="opacity-icon" title="濃く" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" focusable="false">
+              <circle cx="8" cy="8" r="5.5" fill="currentColor" />
+            </svg>
+          </span>
+        </label>
+      </div>
+      <div class="color-mode-block">
+        <span class="sublabel" id="annot-color-dark-label">ダークモード</span>
+        <div
+          class="color-palette"
+          id="annot-color-dark"
+          role="listbox"
+          aria-labelledby="annot-color-dark-label"
+        ></div>
+        <label class="opacity-field" for="annot-opacity-dark">
+          <span class="opacity-icon" title="薄く" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" focusable="false">
+              <circle cx="8" cy="8" r="5.5" fill="currentColor" opacity="0.28" />
+              <circle
+                cx="8"
+                cy="8"
+                r="5.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.25"
+                opacity="0.55"
+              />
+            </svg>
+          </span>
+          <input
+            type="range"
+            id="annot-opacity-dark"
+            min="20"
+            max="100"
+            step="5"
+            value="65"
+          />
+          <span class="opacity-icon" title="濃く" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" focusable="false">
+              <circle cx="8" cy="8" r="5.5" fill="currentColor" />
+            </svg>
+          </span>
+        </label>
+      </div>
     </div>
     <div class="report">
       <button type="button" id="report-untranslated">未訳を報告</button>

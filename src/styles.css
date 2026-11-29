@@ -5,16 +5,18 @@
   font-weight: 400;
   font-style: normal;
   letter-spacing: 0;
-  opacity: var(--ght-annot-opacity, 0.65);
-  color: var(--ght-annot-color, #656d76);
+  /* 濃さは --ght-annot-color の alpha に含む */
+  color: var(--ght-annot-color, rgba(139, 148, 158, 0.65));
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
 }
 
 /*
- * 色付き背景（primary / StateLabel / Blankslate 等）だけ親色を継承。
+ * 色付き背景（primary / StateLabel / Blankslate 等）と
+ * GitHub の黒ツールチップ内だけ親色を継承。
  * 通常の .btn / button には当てない（ユーザー選択色を維持）。
+ * inherit 時は alpha が消えるので opacity で濃さを残す。
  */
 .btn-primary .ght-annot,
 .btn-danger .ght-annot,
@@ -38,8 +40,14 @@
 .flash .ght-annot,
 .blankslate .ght-annot,
 [class*="Blankslate"] .ght-annot,
-[class*="EmptyState"] .ght-annot {
+[class*="EmptyState"] .ght-annot,
+[role="tooltip"] .ght-annot,
+[data-component="Tooltip"] .ght-annot,
+.Tooltip .ght-annot,
+[class*="Tooltip"] .ght-annot,
+.Popover-message .ght-annot {
   color: inherit;
+  opacity: var(--ght-annot-opacity, 0.65);
 }
 
 /* ActionList サイドバー: Truncate の外に出した訳はラベル下に表示 */

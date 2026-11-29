@@ -1,4 +1,4 @@
-/* global GHT_STORAGE_KEY, GHT_DEFAULT_LOCALE, GHT_LOCALE_OPTIONS, GHT_ANNOT_COLOR_KEY, GHT_ANNOT_COLOR_DEFAULT, GHT_ANNOT_COLOR_OPTIONS, GHT_ANNOT_OPACITY_KEY, GHT_ANNOT_OPACITY_DEFAULT, GHT_ANNOT_OPACITY_MIN, GHT_ANNOT_OPACITY_MAX, ghtNormalizeAnnotColor, ghtClampAnnotOpacity, GHT_REPO_URL, GHT_MSG_REPORT_CONTEXT */
+/* global GHT_STORAGE_KEY, GHT_DEFAULT_LOCALE, GHT_LOCALE_OPTIONS, GHT_ANNOT_COLOR_KEY, GHT_ANNOT_COLOR_LIGHT_KEY, GHT_ANNOT_COLOR_DARK_KEY, GHT_ANNOT_COLOR_OPTIONS, GHT_ANNOT_OPACITY_KEY, GHT_ANNOT_OPACITY_LIGHT_KEY, GHT_ANNOT_OPACITY_DARK_KEY, GHT_ANNOT_OPACITY_MIN, GHT_ANNOT_OPACITY_MAX, ghtNormalizeAnnotColor, ghtClampAnnotOpacity, ghtMigrateAnnotColors, ghtMigrateAnnotOpacities, ghtAnnotColorValueForMode, GHT_REPO_URL, GHT_MSG_REPORT_CONTEXT */
 
 (function initPopup() {
   const select = document.getElementById("locale");
@@ -23,11 +23,13 @@
 })();
 
 (function initAnnotStyle() {
-  const palette = document.getElementById("annot-color");
-  const opacityInput = document.getElementById("annot-opacity");
-  if (!palette || !opacityInput) return;
+  const lightPalette = document.getElementById("annot-color-light");
+  const darkPalette = document.getElementById("annot-color-dark");
+  const lightOpacityInput = document.getElementById("annot-opacity-light");
+  const darkOpacityInput = document.getElementById("annot-opacity-dark");
+  if (!lightPalette || !darkPalette || !lightOpacityInput || !darkOpacityInput) return;
 
-  function setSelected(value) {
+  function setSelected(palette, value) {
     for (const button of palette.querySelectorAll(".swatch")) {
       button.setAttribute("aria-selected", button.dataset.color === value ? "true" : "false");
     }
@@ -41,39 +43,58 @@
     return ghtClampAnnotOpacity(Number(value) / 100);
   }
 
-  opacityInput.min = String(Math.round(GHT_ANNOT_OPACITY_MIN * 100));
-  opacityInput.max = String(Math.round(GHT_ANNOT_OPACITY_MAX * 100));
-  opacityInput.setAttribute("aria-label", "注釈の濃さ");
-
-  for (const option of GHT_ANNOT_COLOR_OPTIONS) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "swatch";
-    button.dataset.color = option.value;
-    button.title = option.label;
-    button.setAttribute("aria-label", option.label);
-    button.setAttribute("role", "option");
-    button.setAttribute("aria-selected", "false");
-    button.style.setProperty("--swatch", option.value);
-    button.addEventListener("click", () => {
-      setSelected(option.value);
-      chrome.storage.sync.set({ [GHT_ANNOT_COLOR_KEY]: option.value });
-    });
-    palette.appendChild(button);
+  function buildPalette(palette, mode, storageKey) {
+    for (const option of GHT_ANNOT_COLOR_OPTIONS) {
+      const value = ghtAnnotColorValueForMode(mode, option);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "swatch";
+      button.dataset.color = value;
+      button.title = option.label;
+      button.setAttribute("aria-label", option.label);
+      button.setAttribute("role", "option");
+      button.setAttribute("aria-selected", "false");
+      button.style.setProperty("--swatch", value);
+      if (value === "#ffffff") button.classList.add("swatch--white");
+      if (value === "#000000") button.classList.add("swatch--black");
+      button.addEventListener("click", () => {
+        setSelected(palette, value);
+        chrome.storage.sync.set({ [storageKey]: value });
+      });
+      palette.appendChild(button);
+    }
   }
 
-  opacityInput.addEventListener("input", () => {
-    chrome.storage.sync.set({ [GHT_ANNOT_OPACITY_KEY]: sliderToOpacity(opacityInput.value) });
-  });
+  function setupOpacityInput(input, storageKey, ariaLabel) {
+    input.min = String(Math.round(GHT_ANNOT_OPACITY_MIN * 100));
+    input.max = String(Math.round(GHT_ANNOT_OPACITY_MAX * 100));
+    input.setAttribute("aria-label", ariaLabel);
+    input.addEventListener("input", () => {
+      chrome.storage.sync.set({ [storageKey]: sliderToOpacity(input.value) });
+    });
+  }
+
+  buildPalette(lightPalette, "light", GHT_ANNOT_COLOR_LIGHT_KEY);
+  buildPalette(darkPalette, "dark", GHT_ANNOT_COLOR_DARK_KEY);
+  setupOpacityInput(lightOpacityInput, GHT_ANNOT_OPACITY_LIGHT_KEY, "ライトモードの注釈の濃さ");
+  setupOpacityInput(darkOpacityInput, GHT_ANNOT_OPACITY_DARK_KEY, "ダークモードの注釈の濃さ");
 
   chrome.storage.sync.get(
-    {
-      [GHT_ANNOT_COLOR_KEY]: GHT_ANNOT_COLOR_DEFAULT,
-      [GHT_ANNOT_OPACITY_KEY]: GHT_ANNOT_OPACITY_DEFAULT,
-    },
+    [
+      GHT_ANNOT_COLOR_KEY,
+      GHT_ANNOT_COLOR_LIGHT_KEY,
+      GHT_ANNOT_COLOR_DARK_KEY,
+      GHT_ANNOT_OPACITY_KEY,
+      GHT_ANNOT_OPACITY_LIGHT_KEY,
+      GHT_ANNOT_OPACITY_DARK_KEY,
+    ],
     (result) => {
-      setSelected(ghtNormalizeAnnotColor(result[GHT_ANNOT_COLOR_KEY]));
-      opacityInput.value = opacityToSlider(result[GHT_ANNOT_OPACITY_KEY]);
+      const colors = ghtMigrateAnnotColors(result);
+      const opacities = ghtMigrateAnnotOpacities(result);
+      setSelected(lightPalette, ghtNormalizeAnnotColor(colors.light, "light"));
+      setSelected(darkPalette, ghtNormalizeAnnotColor(colors.dark, "dark"));
+      lightOpacityInput.value = opacityToSlider(opacities.light);
+      darkOpacityInput.value = opacityToSlider(opacities.dark);
     }
   );
 })();
