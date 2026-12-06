@@ -57,6 +57,10 @@ build_dist() {
     echo "エラー: src/locales/ が見つかりません。" >&2
     exit 1
   fi
+  if [ ! -d "$ROOT/_locales" ]; then
+    echo "エラー: _locales/ が見つかりません。" >&2
+    exit 1
+  fi
 
   echo "ビルド: $DIST"
   rm -rf "$DIST"
@@ -74,6 +78,7 @@ build_dist() {
      "$ROOT/src/styles.css" \
      "$DIST/src/"
   cp -R "$ROOT/src/locales" "$DIST/src/"
+  cp -R "$ROOT/_locales" "$DIST/"
 }
 
 create_zip() {
