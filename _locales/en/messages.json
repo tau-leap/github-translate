@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "GitHub Translate",
+    "description": "Extension name shown in Chrome and the Web Store."
+  },
+  "extDescription": {
+    "message": "Always shows small translation text next to UI labels on github.com.",
+    "description": "Short description for the Chrome Web Store listing (max 132 characters)."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "GitHub Translate",
+    "description": "Extension name shown in Chrome and the Web Store."
+  },
+  "extDescription": {
+    "message": "github.com UI 라벨 오른쪽에 작은 번역 텍스트를 항상 나란히 표시합니다.",
+    "description": "Short description for the Chrome Web Store listing (max 132 characters)."
+  }
+}

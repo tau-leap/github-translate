@@ -17,6 +17,7 @@ Chrome ウェブストアの開発者ダッシュボードで、言語ごとに�
 
 | ファイル | ロケール | ストアの言語名（目安） |
 |---|---|---|
+| [en.md](en.md) | en | English |
 | [ja.md](ja.md) | ja | Japanese |
 | [zh-CN.md](zh-CN.md) | zh-CN | Chinese (Simplified) |
 | [es.md](es.md) | es | Spanish |
