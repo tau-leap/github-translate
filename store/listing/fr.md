@@ -29,7 +29,7 @@ Vous pouvez ainsi utiliser GitHub plus facilement, même si l’anglais vous gê
 
 ■ Retours sur les textes non traduits ou les améliorations
 Si un passage n’est pas traduit, ou si vous avez une meilleure formulation, dites-le-nous.
-Depuis les boutons「未訳を報告」et「訳の修正を提案」du popup de l’extension, vous ouvrez l’écran de signalement avec l’URL de la page affichée et le texte sélectionné.
+Depuis les boutons « Signaler un texte non traduit » et « Proposer une correction de traduction » du popup de l’extension, vous ouvrez l’écran de signalement avec l’URL de la page affichée et le texte sélectionné.
 Les retours reçus sont progressivement intégrés au dictionnaire.
 
 Utilisez GitHub avec des libellés en français et développez plus confortablement.

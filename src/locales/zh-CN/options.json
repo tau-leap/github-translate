@@ -1,8 +1,8 @@
 {
   "opacityLighter": "更淡",
   "opacityDarker": "更深",
-  "opacityAriaLight": "Light 模式下注释的不透明度",
-  "opacityAriaDark": "Dark 模式下注释的不透明度",
+  "opacityAriaLight": "浅色模式下注释的不透明度",
+  "opacityAriaDark": "深色模式下注释的不透明度",
   "reportUntranslated": "报告未翻译内容",
   "reportFix": "建议修改译文",
   "reportHint": "选中文本后点击按钮，即可在 GitHub 的 Issue 页面中报告。",

@@ -29,7 +29,7 @@ So you can use GitHub more clearly even if English is hard or you are just getti
 
 ■ Feedback on missing or better translations
 If you find something untranslated or have a better translation, please tell us.
-From the「未訳を報告」and「訳の修正を提案」buttons in the extension popup, you can open the report screen with the current page URL and selected text filled in.
+From the "Report untranslated" and "Suggest a translation fix" buttons in the extension popup, you can open the report screen with the current page URL and selected text filled in.
 Feedback we receive is gradually reflected in the dictionary.
 
 Use GitHub with translated UI labels and start developing more comfortably.

@@ -1,8 +1,8 @@
 {
   "opacityLighter": "Plus clair",
   "opacityDarker": "Plus foncé",
-  "opacityAriaLight": "Opacité de l’annotation en Light",
-  "opacityAriaDark": "Opacité de l’annotation en Dark",
+  "opacityAriaLight": "Opacité de l’annotation en mode clair",
+  "opacityAriaDark": "Opacité de l’annotation en mode sombre",
   "reportUntranslated": "Signaler un texte non traduit",
   "reportFix": "Proposer une correction de traduction",
   "reportHint": "Sélectionnez du texte et cliquez sur un bouton pour\nle signaler dans une Issue GitHub.",

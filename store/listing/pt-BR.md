@@ -29,7 +29,7 @@ Assim, mesmo quem tem dificuldade com inglês ou está começando pode usar o Gi
 
 ■ Feedback de trechos sem tradução ou melhorias
 Se encontrar algo sem tradução ou uma tradução melhor, avise-nos.
-Pelos botões「未訳を報告」e「訳の修正を提案」do popup da extensão, você abre a tela de relatório já com a URL da página atual e o texto selecionado.
+Pelos botões "Relatar texto não traduzido" e "Sugerir correção de tradução" do popup da extensão, você abre a tela de relatório já com a URL da página atual e o texto selecionado.
 As contribuições recebidas vão sendo refletidas no dicionário.
 
 Use o GitHub com legendas em português e comece a desenvolver com mais conforto.
