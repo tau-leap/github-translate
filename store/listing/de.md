@@ -29,7 +29,7 @@ So lässt sich GitHub auch ohne starkes Englisch oder als Einsteiger leichter nu
 
 ■ Feedback zu fehlenden oder besseren Übersetzungen
 Fehlt eine Übersetzung oder haben Sie einen besseren Vorschlag? Teilen Sie es uns mit.
-Über die Schaltflächen「未訳を報告」und「訳の修正を提案」im Popup der Erweiterung öffnen Sie den Berichtsbildschirm mit der aktuellen Seiten-URL und dem ausgewählten Text.
+Über die Schaltflächen „Unübersetztes melden“ und „Übersetzungskorrektur vorschlagen“ im Popup der Erweiterung öffnen Sie den Berichtsbildschirm mit der aktuellen Seiten-URL und dem ausgewählten Text.
 Eingegangene Hinweise fließen in das Wörterbuch ein.
 
 Nutzen Sie GitHub mit deutschen UI-Hinweisen und starten Sie komfortabler mit der Entwicklung.

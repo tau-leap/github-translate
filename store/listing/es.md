@@ -14,7 +14,7 @@ Así puedes usar GitHub con más claridad, también si el inglés te resulta dif
 
 ■ Características
 ・Muestra la UI de GitHub en español (junto al texto en inglés)
-・Facilita la comprensión de las pantallas de uso
+・Facilita la comprensión de la interfaz de GitHub
 ・Listo para usar al añadirlo a Chrome
 ・También recomendado para principiantes
 ・No toca README, código ni comentarios: solo ayuda con la UI
@@ -29,7 +29,7 @@ Así puedes usar GitHub con más claridad, también si el inglés te resulta dif
 
 ■ Comentarios sobre textos sin traducir o mejoras
 Si encuentras algo sin traducir o una traducción mejor, cuéntanoslo.
-Desde los botones「未訳を報告」y「訳の修正を提案」del popup de la extensión puedes abrir la pantalla de informe con la URL de la página actual y el texto seleccionado.
+Desde los botones "Informar texto sin traducir" y "Proponer corrección de traducción" del popup de la extensión puedes abrir la pantalla de informe con la URL de la página actual y el texto seleccionado.
 Las aportaciones se irán incorporando al diccionario.
 
 Usa GitHub con etiquetas en español y empieza a desarrollar con más comodidad.
