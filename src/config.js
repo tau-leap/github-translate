@@ -34,9 +34,19 @@ var GHT_ANNOT_OPACITY_DEFAULT = 0.65;
 var GHT_ANNOT_OPACITY_MIN = 0.2;
 var GHT_ANNOT_OPACITY_MAX = 1;
 
-/** ポップアップで選べる言語（value は locales のコード、または off） */
+/**
+ * ポップアップで選べる言語。
+ * value は src/locales/<value>/ のディレクトリ名、または off。
+ * ここに無いコードはパックを読まない。
+ */
 var GHT_LOCALE_OPTIONS = [
   { value: "ja", label: "日本語" },
+  { value: "zh-CN", label: "简体中文" },
+  { value: "es", label: "Español" },
+  { value: "de", label: "Deutsch" },
+  { value: "pt-BR", label: "Português (Brasil)" },
+  { value: "fr", label: "Français" },
+  { value: "ko", label: "한국어" },
   { value: "off", label: "なし" },
 ];
 
@@ -279,7 +289,7 @@ function ghtIsLocaleEnabled(locale) {
 }
 
 function ghtFormatTitleSuffix(original, translation) {
-  if (GHT_LOCALE === "ja") {
+  if (GHT_LOCALE === "ja" || GHT_LOCALE === "zh-CN") {
     return `${original}（${translation}）`;
   }
   return `${original} (${translation})`;

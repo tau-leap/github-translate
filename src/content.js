@@ -1,13 +1,14 @@
-/* global ghtAnnotate, ghtClearAnnotations, ghtInitTooltips, ghtHideTip, ghtApplyLocale, ghtApplyAnnotStyle, ghtMigrateAnnotColors, ghtMigrateAnnotOpacities, ghtIsLocaleEnabled, GHT_LOCALE, GHT_STORAGE_KEY, GHT_DEFAULT_LOCALE, GHT_ANNOT_COLOR_LIGHT, GHT_ANNOT_COLOR_DARK, GHT_ANNOT_COLOR_KEY, GHT_ANNOT_COLOR_LIGHT_KEY, GHT_ANNOT_COLOR_DARK_KEY, GHT_ANNOT_OPACITY_LIGHT, GHT_ANNOT_OPACITY_DARK, GHT_ANNOT_OPACITY_KEY, GHT_ANNOT_OPACITY_LIGHT_KEY, GHT_ANNOT_OPACITY_DARK_KEY, GHT_MSG_REPORT_CONTEXT */
+/* global ghtAnnotate, ghtClearAnnotations, ghtInitTooltips, ghtHideTip, ghtEnsureLocale, ghtLocaleReady, ghtApplyAnnotStyle, ghtMigrateAnnotColors, ghtMigrateAnnotOpacities, ghtIsLocaleEnabled, GHT_LOCALE, GHT_STORAGE_KEY, GHT_DEFAULT_LOCALE, GHT_ANNOT_COLOR_LIGHT, GHT_ANNOT_COLOR_DARK, GHT_ANNOT_COLOR_KEY, GHT_ANNOT_COLOR_LIGHT_KEY, GHT_ANNOT_COLOR_DARK_KEY, GHT_ANNOT_OPACITY_LIGHT, GHT_ANNOT_OPACITY_DARK, GHT_ANNOT_OPACITY_KEY, GHT_ANNOT_OPACITY_LIGHT_KEY, GHT_ANNOT_OPACITY_DARK_KEY, GHT_MSG_REPORT_CONTEXT */
 
 (function initGitHubTranslator() {
   const pending = new Set();
   let scheduled = false;
   let started = false;
+  let localeToken = 0;
 
   function flush() {
     scheduled = false;
-    if (!ghtIsLocaleEnabled(GHT_LOCALE)) {
+    if (!ghtIsLocaleEnabled(GHT_LOCALE) || !ghtLocaleReady) {
       pending.clear();
       return;
     }
@@ -24,7 +25,7 @@
   }
 
   function queue(node) {
-    if (!node || !ghtIsLocaleEnabled(GHT_LOCALE)) return;
+    if (!node || !ghtIsLocaleEnabled(GHT_LOCALE) || !ghtLocaleReady) return;
     if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains("ght-annot")) {
       return;
     }
@@ -58,12 +59,15 @@
   }
 
   function applyLocale(locale) {
-    ghtApplyLocale(locale);
+    const token = ++localeToken;
     if (typeof ghtHideTip === "function") ghtHideTip();
     ghtClearAnnotations();
-    if (ghtIsLocaleEnabled(GHT_LOCALE)) {
-      ghtAnnotate(document.body || document.documentElement);
-    }
+    ghtEnsureLocale(locale).then(() => {
+      if (token !== localeToken) return;
+      if (ghtLocaleReady && ghtIsLocaleEnabled(GHT_LOCALE)) {
+        ghtAnnotate(document.body || document.documentElement);
+      }
+    });
   }
 
   function reapplyAnnotStyle() {
