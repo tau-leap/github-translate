@@ -7,12 +7,12 @@
   </head>
   <body>
     <label class="field" for="locale">
-      <span class="label">翻訳する言語</span>
+      <span class="label">Language</span>
       <select id="locale"></select>
     </label>
     <div class="field color-field">
       <div class="color-mode-block">
-        <span class="sublabel" id="annot-color-light-label">ライトモード</span>
+        <span class="sublabel" id="annot-color-light-label">Light</span>
         <div
           class="color-palette"
           id="annot-color-light"
@@ -20,7 +20,7 @@
           aria-labelledby="annot-color-light-label"
         ></div>
         <label class="opacity-field" for="annot-opacity-light">
-          <span class="opacity-icon" title="薄く" aria-hidden="true">
+          <span class="opacity-icon" data-i18n-title="opacityLighter" title="薄く" aria-hidden="true">
             <svg viewBox="0 0 16 16" width="14" height="14" focusable="false">
               <circle cx="8" cy="8" r="5.5" fill="currentColor" opacity="0.28" />
               <circle
@@ -42,7 +42,7 @@
             step="5"
             value="65"
           />
-          <span class="opacity-icon" title="濃く" aria-hidden="true">
+          <span class="opacity-icon" data-i18n-title="opacityDarker" title="濃く" aria-hidden="true">
             <svg viewBox="0 0 16 16" width="14" height="14" focusable="false">
               <circle cx="8" cy="8" r="5.5" fill="currentColor" />
             </svg>
@@ -50,7 +50,7 @@
         </label>
       </div>
       <div class="color-mode-block">
-        <span class="sublabel" id="annot-color-dark-label">ダークモード</span>
+        <span class="sublabel" id="annot-color-dark-label">Dark</span>
         <div
           class="color-palette"
           id="annot-color-dark"
@@ -58,7 +58,7 @@
           aria-labelledby="annot-color-dark-label"
         ></div>
         <label class="opacity-field" for="annot-opacity-dark">
-          <span class="opacity-icon" title="薄く" aria-hidden="true">
+          <span class="opacity-icon" data-i18n-title="opacityLighter" title="薄く" aria-hidden="true">
             <svg viewBox="0 0 16 16" width="14" height="14" focusable="false">
               <circle cx="8" cy="8" r="5.5" fill="currentColor" opacity="0.28" />
               <circle
@@ -80,7 +80,7 @@
             step="5"
             value="65"
           />
-          <span class="opacity-icon" title="濃く" aria-hidden="true">
+          <span class="opacity-icon" data-i18n-title="opacityDarker" title="濃く" aria-hidden="true">
             <svg viewBox="0 0 16 16" width="14" height="14" focusable="false">
               <circle cx="8" cy="8" r="5.5" fill="currentColor" />
             </svg>
@@ -89,9 +89,10 @@
       </div>
     </div>
     <div class="report">
-      <button type="button" id="report-untranslated">未訳を報告</button>
-      <button type="button" id="report-fix">訳の修正を提案</button>
-      <p class="hint">テキストを選択してボタンをクリックすると、<br />GitHub の Issue の画面で報告できます。</p>
+      <button type="button" id="report-untranslated" data-i18n="reportUntranslated">未訳を報告</button>
+      <button type="button" id="report-fix" data-i18n="reportFix">訳の修正を提案</button>
+      <p class="hint" data-i18n="reportHint">テキストを選択してボタンをクリックすると、
+GitHub の Issue の画面で報告できます。</p>
     </div>
     <p class="footer">
       Provided by

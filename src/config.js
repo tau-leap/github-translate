@@ -50,17 +50,17 @@ var GHT_LOCALE_OPTIONS = [
   { value: "off", label: "なし" },
 ];
 
-/** ポップアップの注釈色パレット（グレーがデフォルト） */
+/** ポップアップの注釈色パレット（グレーがデフォルト）。id は options.json の color* キーと対応 */
 var GHT_ANNOT_COLOR_OPTIONS = [
-  { label: "黒", light: "#000000", dark: "#ffffff" },
-  { label: "ブルー", light: "#0969da", dark: "#2f81f7" },
-  { label: "グリーン", light: "#1a7f37", dark: "#3fb950" },
-  { label: "アンバー", light: "#9a6700", dark: "#d29922" },
+  { id: "black", label: "黒", light: "#000000", dark: "#ffffff" },
+  { id: "blue", label: "ブルー", light: "#0969da", dark: "#2f81f7" },
+  { id: "green", label: "グリーン", light: "#1a7f37", dark: "#3fb950" },
+  { id: "amber", label: "アンバー", light: "#9a6700", dark: "#d29922" },
   // グレーは中間色。黒(#000)/白(#fff)とスウォッチ・実表示で差が付くようにする
-  { label: "グレー", light: "#8b949e", dark: "#b1bac4" },
-  { label: "レッド", light: "#cf222e", dark: "#f85149" },
-  { label: "パープル", light: "#8250df", dark: "#a371f7" },
-  { label: "ピンク", light: "#bf3989", dark: "#db61a2" },
+  { id: "gray", label: "グレー", light: "#8b949e", dark: "#b1bac4" },
+  { id: "red", label: "レッド", light: "#cf222e", dark: "#f85149" },
+  { id: "purple", label: "パープル", light: "#8250df", dark: "#a371f7" },
+  { id: "pink", label: "ピンク", light: "#bf3989", dark: "#db61a2" },
 ];
 
 /** 実行中の言語コード（storage から上書きされる） */

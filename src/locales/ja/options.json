@@ -1,0 +1,18 @@
+{
+  "opacityLighter": "薄く",
+  "opacityDarker": "濃く",
+  "opacityAriaLight": "ライトモードの注釈の濃さ",
+  "opacityAriaDark": "ダークモードの注釈の濃さ",
+  "reportUntranslated": "未訳を報告",
+  "reportFix": "訳の修正を提案",
+  "reportHint": "テキストを選択してボタンをクリックすると、\nGitHub の Issue の画面で報告できます。",
+  "localeOff": "なし",
+  "colorBlack": "黒",
+  "colorBlue": "ブルー",
+  "colorGreen": "グリーン",
+  "colorAmber": "アンバー",
+  "colorGray": "グレー",
+  "colorRed": "レッド",
+  "colorPurple": "パープル",
+  "colorPink": "ピンク"
+}

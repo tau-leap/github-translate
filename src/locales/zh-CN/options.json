@@ -1,0 +1,18 @@
+{
+  "opacityLighter": "更淡",
+  "opacityDarker": "更深",
+  "opacityAriaLight": "Light 模式下注释的不透明度",
+  "opacityAriaDark": "Dark 模式下注释的不透明度",
+  "reportUntranslated": "报告未翻译内容",
+  "reportFix": "建议修改译文",
+  "reportHint": "选中文本后点击按钮，即可在 GitHub 的 Issue 页面中报告。",
+  "localeOff": "关闭",
+  "colorBlack": "黑色",
+  "colorBlue": "蓝色",
+  "colorGreen": "绿色",
+  "colorAmber": "琥珀色",
+  "colorGray": "灰色",
+  "colorRed": "红色",
+  "colorPurple": "紫色",
+  "colorPink": "粉色"
+}

@@ -1,0 +1,18 @@
+{
+  "opacityLighter": "Más claro",
+  "opacityDarker": "Más oscuro",
+  "opacityAriaLight": "Opacidad de la anotación en Light",
+  "opacityAriaDark": "Opacidad de la anotación en Dark",
+  "reportUntranslated": "Informar texto sin traducir",
+  "reportFix": "Proponer corrección de traducción",
+  "reportHint": "Selecciona texto y haz clic en un botón para\ninformarlo en una Issue de GitHub.",
+  "localeOff": "Ninguno",
+  "colorBlack": "Negro",
+  "colorBlue": "Azul",
+  "colorGreen": "Verde",
+  "colorAmber": "Ámbar",
+  "colorGray": "Gris",
+  "colorRed": "Rojo",
+  "colorPurple": "Morado",
+  "colorPink": "Rosa"
+}

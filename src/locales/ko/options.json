@@ -1,0 +1,18 @@
+{
+  "opacityLighter": "연하게",
+  "opacityDarker": "진하게",
+  "opacityAriaLight": "Light 모드 주석 농도",
+  "opacityAriaDark": "Dark 모드 주석 농도",
+  "reportUntranslated": "미번역 신고",
+  "reportFix": "번역 수정 제안",
+  "reportHint": "텍스트를 선택한 뒤 버튼을 클릭하면\nGitHub Issue 화면에서 신고할 수 있습니다.",
+  "localeOff": "없음",
+  "colorBlack": "검정",
+  "colorBlue": "파랑",
+  "colorGreen": "초록",
+  "colorAmber": "호박색",
+  "colorGray": "회색",
+  "colorRed": "빨강",
+  "colorPurple": "보라",
+  "colorPink": "분홍"
+}

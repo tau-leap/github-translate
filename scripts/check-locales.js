@@ -155,6 +155,80 @@ function checkPack(kind, keys, anchors) {
   }
 }
 
+const OPTIONS_REQUIRED_KEYS = [
+  "opacityLighter",
+  "opacityDarker",
+  "opacityAriaLight",
+  "opacityAriaDark",
+  "reportUntranslated",
+  "reportFix",
+  "reportHint",
+  "localeOff",
+  "colorBlack",
+  "colorBlue",
+  "colorGreen",
+  "colorAmber",
+  "colorGray",
+  "colorRed",
+  "colorPurple",
+  "colorPink",
+];
+
+function checkOptionsUi() {
+  const byLang = {};
+  for (const lang of LANGS) {
+    const file = path.join(localesDir, lang, "options.json");
+    if (!fs.existsSync(file)) {
+      fail("ファイルがありません: " + file);
+      return;
+    }
+    const data = readJson(file);
+    byLang[lang] = data;
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      fail(lang + "/options.json: オブジェクトではありません");
+      return;
+    }
+    for (const key of OPTIONS_REQUIRED_KEYS) {
+      if (typeof data[key] !== "string" || !data[key]) {
+        fail(lang + "/options.json: 空または欠落: " + key);
+      }
+    }
+    for (const key of Object.keys(data)) {
+      if (!OPTIONS_REQUIRED_KEYS.includes(key)) {
+        fail(lang + "/options.json: 未知のキー: " + key);
+      }
+    }
+  }
+
+  const ja = byLang.ja;
+  if (ja) {
+    const anchors = {
+      opacityLighter: "薄く",
+      opacityDarker: "濃く",
+      opacityAriaLight: "ライトモードの注釈の濃さ",
+      opacityAriaDark: "ダークモードの注釈の濃さ",
+      reportUntranslated: "未訳を報告",
+      reportFix: "訳の修正を提案",
+      reportHint:
+        "テキストを選択してボタンをクリックすると、\nGitHub の Issue の画面で報告できます。",
+      localeOff: "なし",
+      colorBlack: "黒",
+      colorBlue: "ブルー",
+      colorGreen: "グリーン",
+      colorAmber: "アンバー",
+      colorGray: "グレー",
+      colorRed: "レッド",
+      colorPurple: "パープル",
+      colorPink: "ピンク",
+    };
+    for (const [key, expected] of Object.entries(anchors)) {
+      if (ja[key] !== expected) {
+        fail("options.json: 日本語が変わっています " + key + " => " + ja[key]);
+      }
+    }
+  }
+}
+
 function checkMapBuilder() {
   const sandbox = {
     chrome: { runtime: { getURL: (p) => p } },
@@ -251,12 +325,22 @@ if (lookupFlag !== -1) {
     readJson(path.join(localesDir, "description-keys.json")),
     DESC_ANCHORS
   );
+  checkOptionsUi();
   checkMapBuilder();
   checkLazyLoad().then(() => {
     if (!process.exitCode) {
       const n = readJson(path.join(localesDir, "dictionary-keys.json")).length;
       const d = readJson(path.join(localesDir, "description-keys.json")).length;
-      console.log("ok dictionary=" + n + " descriptions=" + d + " langs=" + LANGS.join(","));
+      console.log(
+        "ok dictionary=" +
+          n +
+          " descriptions=" +
+          d +
+          " options=" +
+          OPTIONS_REQUIRED_KEYS.length +
+          " langs=" +
+          LANGS.join(",")
+      );
     }
   });
 }
