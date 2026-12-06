@@ -18,6 +18,15 @@
     }
   },
   "permissions": ["storage"],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/locales/*.json",
+        "src/locales/*/*.json"
+      ],
+      "matches": ["https://github.com/*"]
+    }
+  ],
   "content_scripts": [
     {
       "matches": ["https://github.com/", "https://github.com/*"],
