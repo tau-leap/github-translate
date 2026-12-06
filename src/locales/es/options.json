@@ -5,7 +5,7 @@
   "opacityAriaDark": "Opacidad de la anotación en modo oscuro",
   "reportUntranslated": "Informar texto sin traducir",
   "reportFix": "Proponer corrección de traducción",
-  "reportHint": "Selecciona texto y haz clic en un botón para\ninformarlo en un problema (issue) de GitHub.",
+  "reportHint": "Selecciona texto y haz clic en un botón para\ninformarlo en una incidencia (issue) de GitHub.",
   "localeOff": "Ninguno",
   "colorBlack": "Negro",
   "colorBlue": "Azul",
