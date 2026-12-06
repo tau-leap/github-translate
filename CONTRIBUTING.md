@@ -14,26 +14,30 @@ GitHub Translate への協力ありがとうございます。
 
 ## 辞書の書き方
 
-訳は `src/locales/ja/dictionary.js` の 1 か所にまとまっています。
+英語のキーは `src/locales/dictionary-keys.json` に 1 回だけ並びます。
+各言語の `src/locales/<言語コード>/dictionary.json` は、その配列と同じ順の訳です。
+ホバー説明も同じ形で、`description-keys.json` と `descriptions.json` です。
 
-```js
-var GHT_LOCALE_DICTIONARY = {
-  // --- セクション名 ---
-  "Pull requests": "プルリクエスト",
-  Issues: "課題",
-};
+```json
+["Pull requests", "Issues"]
 ```
+
+```json
+["プルリクエスト", "課題"]
+```
+
+キーを足すときは、共有キー配列の末尾と、すべての言語配列の末尾に同時に足します。
+途中に挿入すると、他の言語の訳がずれます。
 
 - **完全一致**: 画面のテキストの前後の空白を除き、連続する空白を 1 つにまとめてから、キーと完全一致したときだけ訳が付きます
 - **数字入りの文言は一致しません**（`16 repositories` など）。今は対象外です
 - **アポストロフィ**: まっすぐな `'` と曲がった `’` は別のキーです。  
 画面と同じ方を使い、両方出る場合は両方入れます
 - **大文字・小文字**: `Settings` と `SETTINGS` は別のキーです
-- **重複に注意**: 同じキーが 2 回あると、後に書いた方が使われます。追加前に検索してください
-- 関係の近い場所（同じ画面・同じメニュー）のセクションに追加し、  
-なければ `// --- 画面名 ---` のコメントで新しいセクションを作ります
+- **重複に注意**: 同じキーを 2 回入れるとチェックが失敗します。追加前に検索してください
+- 新しいキーは配列の末尾に足します。途中に挿入すると、他の言語の訳がずれます
 
-ホバー時の説明は `src/locales/ja/descriptions.js` です。  
+ホバー時の説明は `src/locales/<言語コード>/descriptions.json` です。  
 メニュー・タブ・機能が「何か」を短く説明します。「〜を開く」などの操作手順は書きません。  
 汎用ボタン（Save / Star など）・フィルター・フォームラベルには説明を付けません。  
 
@@ -56,19 +60,19 @@ var GHT_LOCALE_DICTIONARY = {
 - **カタカナと英語で迷ったらカタカナ**にします（Actions → アクション、Watch → ウォッチ）
 - **製品名・固有名詞そのものには訳を付けません**: GitHub Copilot、GitHub Skills、MCP、AI など
 - 文末の「。」は、元の英語が文になっているときだけ付けます
-- 訳は短く。横に並ぶので、長い説明が必要なものは descriptions.js に回します
+- 訳は短く。横に並ぶので、長い説明が必要なものは descriptions.json に回します
 
 ## Pull Request の流れ
 
 1. このリポジトリを fork し、作業用のブランチを作る
-2. `dictionary.js`（または `descriptions.js`）を編集する
-3. 構文チェックを実行する
+2. 共有キーと、各言語の配列を編集する
+3. パックの長さと日本語の定点を確認する
 
    ```bash
-   node --check src/locales/ja/dictionary.js
-   node --check src/locales/ja/descriptions.js
+   node scripts/check-locales.js
    ```
 
+   あるキーの全言語を見るには `node scripts/check-locales.js --lookup "Pull requests"` を使います。
    JS ファイルを変更した場合は、そのファイルも `node --check` してください。
 4. できれば拡張機能を読み込み直して、実際の GitHub の画面で表示を確認する
    （読み込み方は [README](README.md#開発用に読み込む)）

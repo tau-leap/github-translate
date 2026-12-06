@@ -23,8 +23,6 @@
       "matches": ["https://github.com/", "https://github.com/*"],
       "js": [
         "src/config.js",
-        "src/locales/ja/dictionary.js",
-        "src/locales/ja/descriptions.js",
         "src/locale.js",
         "src/selectors.js",
         "src/annotate.js",
