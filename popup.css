@@ -223,6 +223,7 @@ select {
   margin: 0;
   font-size: 11px;
   opacity: 0.7;
+  white-space: pre-line;
 }
 
 .footer {

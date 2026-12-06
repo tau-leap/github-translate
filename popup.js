@@ -4,6 +4,100 @@
   const select = document.getElementById("locale");
   if (!select) return;
 
+  const COLOR_LABEL_KEYS = {
+    black: "colorBlack",
+    blue: "colorBlue",
+    green: "colorGreen",
+    amber: "colorAmber",
+    gray: "colorGray",
+    red: "colorRed",
+    purple: "colorPurple",
+    pink: "colorPink",
+  };
+
+  /** @type {Record<string, string>|null} */
+  let optionsStrings = null;
+  let optionsLoadSeq = 0;
+
+  function optionsPackId(locale) {
+    const code = locale == null ? "" : String(locale);
+    if (!code || code === "off") return GHT_DEFAULT_LOCALE;
+    const allowed = GHT_LOCALE_OPTIONS.some((option) => option.value === code);
+    return allowed ? code : GHT_DEFAULT_LOCALE;
+  }
+
+  function colorLabel(option) {
+    const key = COLOR_LABEL_KEYS[option.id];
+    if (key && optionsStrings && optionsStrings[key]) return optionsStrings[key];
+    return option.label;
+  }
+
+  function applyColorLabels() {
+    for (const palette of document.querySelectorAll(".color-palette")) {
+      const buttons = palette.querySelectorAll(".swatch");
+      for (let i = 0; i < buttons.length; i++) {
+        const option = GHT_ANNOT_COLOR_OPTIONS[i];
+        if (!option) continue;
+        const label = colorLabel(option);
+        buttons[i].title = label;
+        buttons[i].setAttribute("aria-label", label);
+      }
+    }
+  }
+
+  function applyOffLocaleLabel() {
+    const offOption = select.querySelector('option[value="off"]');
+    if (!offOption) return;
+    const fallback = GHT_LOCALE_OPTIONS.find((option) => option.value === "off");
+    offOption.textContent =
+      (optionsStrings && optionsStrings.localeOff) || (fallback && fallback.label) || "なし";
+  }
+
+  function applyOptionsStrings(strings) {
+    optionsStrings = strings || null;
+    if (!optionsStrings) return;
+
+    for (const el of document.querySelectorAll("[data-i18n]")) {
+      const key = el.getAttribute("data-i18n");
+      if (key && optionsStrings[key] != null) el.textContent = optionsStrings[key];
+    }
+    for (const el of document.querySelectorAll("[data-i18n-title]")) {
+      const key = el.getAttribute("data-i18n-title");
+      if (key && optionsStrings[key] != null) el.setAttribute("title", optionsStrings[key]);
+    }
+
+    const lightOpacity = document.getElementById("annot-opacity-light");
+    const darkOpacity = document.getElementById("annot-opacity-dark");
+    if (lightOpacity && optionsStrings.opacityAriaLight) {
+      lightOpacity.setAttribute("aria-label", optionsStrings.opacityAriaLight);
+    }
+    if (darkOpacity && optionsStrings.opacityAriaDark) {
+      darkOpacity.setAttribute("aria-label", optionsStrings.opacityAriaDark);
+    }
+
+    applyOffLocaleLabel();
+    applyColorLabels();
+  }
+
+  function loadOptionsStrings(locale) {
+    const pack = optionsPackId(locale);
+    const seq = ++optionsLoadSeq;
+    const url = chrome.runtime.getURL("src/locales/" + pack + "/options.json");
+    return fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error("options " + res.status);
+        return res.json();
+      })
+      .then((data) => {
+        if (seq !== optionsLoadSeq) return;
+        document.documentElement.lang = pack;
+        applyOptionsStrings(data);
+      })
+      .catch(() => {
+        if (seq !== optionsLoadSeq) return;
+      });
+  }
+
   for (const option of GHT_LOCALE_OPTIONS) {
     const el = document.createElement("option");
     el.value = option.value;
@@ -15,10 +109,12 @@
     const value = result[GHT_STORAGE_KEY];
     const allowed = GHT_LOCALE_OPTIONS.some((option) => option.value === value);
     select.value = allowed ? value : GHT_DEFAULT_LOCALE;
+    loadOptionsStrings(select.value);
   });
 
   select.addEventListener("change", () => {
     chrome.storage.sync.set({ [GHT_STORAGE_KEY]: select.value });
+    loadOptionsStrings(select.value);
   });
 })();
 
