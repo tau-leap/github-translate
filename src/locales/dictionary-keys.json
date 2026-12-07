@@ -3577,5 +3577,9 @@
   "You’re receiving notifications because you authored the thread.",
   "You’re receiving notifications because you commented.",
   "You’re receiving notifications because you were mentioned.",
-  "You’re receiving notifications because you’re watching this repository."
+  "You’re receiving notifications because you’re watching this repository.",
+  "Environment variables",
+  "Repository variables",
+  "Organization variables",
+  "Add a README"
 ]
