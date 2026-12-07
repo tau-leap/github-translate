@@ -3577,5 +3577,9 @@
   "Vous recevez des notifications, car vous êtes l'auteur du fil de discussion.",
   "Vous recevez des notifications parce que vous avez commenté.",
   "Vous recevez des notifications parce que vous avez été mentionné.",
-  "Vous recevez des notifications parce que vous surveillez ce dépôt."
+  "Vous recevez des notifications parce que vous surveillez ce dépôt.",
+  "Variables de l'environnement",
+  "Variables du référentiel",
+  "Variables d'organisation",
+  "Ajouter un README"
 ]
