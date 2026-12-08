@@ -301,7 +301,7 @@ function checkLazyLoad() {
     const zhMap = sandbox.GHT_DICTIONARY;
     return sandbox.ghtEnsureLocale("es").then(() => {
       if (sandbox.GHT_DICTIONARY === zhMap) fail("言語を切り替えても同じ表を使っています");
-      if (sandbox.GHT_DICTIONARY.Issues !== "incidencias") fail("es の Issues が違います");
+      if (sandbox.GHT_DICTIONARY.Issues !== "Incidencias") fail("es の Issues が違います");
       if (sandbox.GHT_DICTIONARY["存储库"]) fail("前の言語の訳が残っています");
       const keyFetches = fetched.filter((url) => url.endsWith("dictionary-keys.json"));
       if (keyFetches.length !== 1) fail("英語キーを言語の数だけ読みました");
