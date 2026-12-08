@@ -28,6 +28,15 @@ Chrome ウェブストアの開発者ダッシュボードで、言語ごとに�
 
 ロケール名は `src/locales/<locale>/` と同じです。
 
+## ストア用画像
+
+プロモーションタイル（小）は [`../images/promo-small-440x280.png`](../images/promo-small-440x280.png) です。
+
+- サイズ: 440×280
+- 形式: 24ビット PNG（透過なし）
+
+作り直し用の HTML / CSS は [`../images/src/`](../images/src/) にあります。
+
 ## 注意
 
 - このフォルダはストア掲載用の原稿だけです。拡張機能の `_locales` や `manifest.json` の name / description とは別です

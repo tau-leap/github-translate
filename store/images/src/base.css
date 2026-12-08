@@ -1,0 +1,4 @@
+@font-face{font-family:Inter;src:url("file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:440px;height:280px;overflow:hidden}
+body{font-family:Inter,"Noto Sans CJK JP","Noto Sans CJK KR",sans-serif;color:#1f2328;position:relative}
