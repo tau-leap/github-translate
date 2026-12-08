@@ -3581,5 +3581,11 @@
   "Variables de entorno",
   "Variables del repositorio",
   "Variables de organización",
-  "Agregar un README"
+  "Agregar un README",
+  "Alojamiento de repositorios, revisión de código y colaboración",
+  "CI/CD y automatización",
+  "Análisis de calidad, correcciones y aplicación",
+  "Detección y corrección de vulnerabilidades",
+  "Análisis de secretos y prevención de fugas",
+  "Seguridad del código de nivel empresarial"
 ]
