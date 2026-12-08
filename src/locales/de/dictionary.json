@@ -3581,5 +3581,11 @@
   "Umgebungsvariablen",
   "Variablen des Repositorys",
   "Organisationsvariablen",
-  "README hinzufügen"
+  "README hinzufügen",
+  "Repository-Hosting, Codeüberprüfung und Zusammenarbeit",
+  "CI/CD und Automatisierung",
+  "Qualitätsanalyse, Korrekturen und Durchsetzung",
+  "Erkennung und Behebung von Schwachstellen",
+  "Secret Scanning und Verhinderung von Lecks",
+  "Code-Sicherheit der Enterprise-Klasse"
 ]

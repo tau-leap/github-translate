@@ -3581,5 +3581,11 @@
   "Variables de l'environnement",
   "Variables du référentiel",
   "Variables d'organisation",
-  "Ajouter un README"
+  "Ajouter un README",
+  "Hébergement de dépôts, relecture de code et collaboration",
+  "CI/CD et automatisation",
+  "Analyse de la qualité, correctifs et application",
+  "Détection et correction des vulnérabilités",
+  "Analyse des secrets et prévention des fuites",
+  "Sécurité des codes de niveau entreprise"
 ]

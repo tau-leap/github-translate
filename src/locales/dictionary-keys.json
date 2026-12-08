@@ -3581,5 +3581,11 @@
   "Environment variables",
   "Repository variables",
   "Organization variables",
-  "Add a README"
+  "Add a README",
+  "Repository hosting, code review, and collaboration",
+  "CI/CD and automation",
+  "Quality analysis, fixes, and enforcement",
+  "Vulnerability detection and remediation",
+  "Secret scanning and leak prevention",
+  "Enterprise-grade code security"
 ]
