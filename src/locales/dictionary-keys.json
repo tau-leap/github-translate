@@ -3600,5 +3600,12 @@
   "AI coding agent for tasks, projects, and automated work",
   "Build",
   "Your source for the latest features, improvements, and fixes across GitHub products, all in one place.",
-  "The event for developers, by developers — talks, workshops, and what’s next for GitHub."
+  "The event for developers, by developers — talks, workshops, and what’s next for GitHub.",
+  "Choose a registry",
+  "Containers",
+  "A default package manager used for the Java programming language and the Java runtime environment.",
+  "A free and open source package manager used for the Microsoft development platforms including .NET.",
+  "A standard format for distributing Ruby programs and libraries used for the Ruby programming language.",
+  "A package manager for JavaScript, included with Node.js. npm makes it easy for developers to share and reuse code.",
+  "A single place for your team to manage Docker images and decide who can see and access your images."
 ]
