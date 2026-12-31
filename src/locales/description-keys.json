@@ -287,5 +287,20 @@
   "Watch",
   "Blame",
   "Compare",
-  "Squash and merge"
+  "Squash and merge",
+  "Forks",
+  "Draft",
+  "History",
+  "License",
+  "README",
+  "Rebase and merge",
+  "Create a merge commit",
+  "Default branch",
+  "Watching",
+  "Permalink",
+  "Code of conduct",
+  "Contributing",
+  "Assets",
+  "Pre-release",
+  "Protected branches"
 ]
